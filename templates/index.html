@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Customer Churn Prediction</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="dashboard-header text-center mb-5">
+
+        <div class="ai-icon">
+            <i class="bi bi-robot"></i>
+        </div>
+
+        <h1>
+            AI Customer Churn Prediction
+        </h1>
+
+        <p>
+            Machine Learning Powered Customer Retention System
+        </p>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            AI Model Online
+        </div>
+
+    </div>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Total Customers -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div>
+                    <h2>7043</h2>
+                    <p>Total Customers</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Churn Rate -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="bi bi-graph-down-arrow"></i>
+                </div>
+
+                <div>
+                    <h2>26%</h2>
+                    <p>Churn Rate</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Accuracy -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-bullseye"></i>
+                </div>
+
+                <div>
+                    <h2>95%</h2>
+                    <p>Model Accuracy</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI System -->
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+
+                <div>
+                    <h2>AI</h2>
+                    <p>Prediction System</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FORM CARD ================= -->
+
+    <div class="form-card">
+
+        <!-- Form Heading -->
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="bi bi-person-lines-fill"></i>
+            </div>
+
+            <div>
+                <h2>Customer Information</h2>
+                <p>
+                    Enter customer details to predict churn probability
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            <div class="row g-4">
+
+
+                <!-- ================= PERSONAL INFORMATION ================= -->
+
+                <div class="col-12">
+
+                    <div class="form-section-title">
+                        <i class="bi bi-person"></i>
+                        Personal Information
+                    </div>
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-gender-ambiguous"></i>
+                        Gender
+                    </label>
+
+                    <select class="form-select" name="Gender">
+
+                        <option>Male</option>
+                        <option>Female</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Senior Citizen -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-person-badge"></i>
+                        Senior Citizen
+                    </label>
+
+                    <select class="form-select" name="Senior Citizen">
+
+                        <option>No</option>
+                        <option>Yes</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Partner -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-heart"></i>
+                        Partner
+                    </label>
+
+                    <select class="form-select" name="Partner">
+
+                        <option>Yes</option>
+                        <option>No</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Dependents -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-people"></i>
+                        Dependents
+                    </label>
+
+                    <select class="form-select" name="Dependents">
+
+                        <option>Yes</option>
+                        <option>No</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ================= SERVICE INFORMATION ================= -->
+
+                <div class="col-12 mt-4">
+
+                    <div class="form-section-title">
+                        <i class="bi bi-router"></i>
+                        Service Information
+                    </div>
+
+                </div>
+
+
+                <!-- Tenure -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-calendar3"></i>
+                        Tenure Months
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="Tenure Months"
+                        placeholder="e.g. 12"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <!-- Phone Service -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-telephone"></i>
+                        Phone Service
+                    </label>
+
+                    <select class="form-select" name="Phone Service">
+
+                        <option>Yes</option>
+                        <option>No</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Multiple Lines -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-diagram-3"></i>
+                        Multiple Lines
+                    </label>
+
+                    <select class="form-select" name="Multiple Lines">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No phone service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Internet Service -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-wifi"></i>
+                        Internet Service
+                    </label>
+
+                    <select class="form-select" name="Internet Service">
+
+                        <option>DSL</option>
+                        <option>Fiber optic</option>
+                        <option>No</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Online Security -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-shield-check"></i>
+                        Online Security
+                    </label>
+
+                    <select class="form-select" name="Online Security">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Online Backup -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        Online Backup
+                    </label>
+
+                    <select class="form-select" name="Online Backup">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Device Protection -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-shield-lock"></i>
+                        Device Protection
+                    </label>
+
+                    <select class="form-select" name="Device Protection">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Tech Support -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-headset"></i>
+                        Tech Support
+                    </label>
+
+                    <select class="form-select" name="Tech Support">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Streaming TV -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-tv"></i>
+                        Streaming TV
+                    </label>
+
+                    <select class="form-select" name="Streaming TV">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Streaming Movies -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-film"></i>
+                        Streaming Movies
+                    </label>
+
+                    <select class="form-select" name="Streaming Movies">
+
+                        <option>Yes</option>
+                        <option>No</option>
+                        <option>No internet service</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ================= BILLING INFORMATION ================= -->
+
+                <div class="col-12 mt-4">
+
+                    <div class="form-section-title">
+                        <i class="bi bi-credit-card"></i>
+                        Billing & Contract
+                    </div>
+
+                </div>
+
+
+                <!-- Contract -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Contract
+                    </label>
+
+                    <select class="form-select" name="Contract">
+
+                        <option>Month-to-month</option>
+                        <option>One year</option>
+                        <option>Two year</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Paperless Billing -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-receipt"></i>
+                        Paperless Billing
+                    </label>
+
+                    <select class="form-select" name="Paperless Billing">
+
+                        <option>Yes</option>
+                        <option>No</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Payment Method -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-wallet2"></i>
+                        Payment Method
+                    </label>
+
+                    <select class="form-select" name="Payment Method">
+
+                        <option>Electronic check</option>
+                        <option>Mailed check</option>
+                        <option>Bank transfer (automatic)</option>
+                        <option>Credit card (automatic)</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Monthly Charges -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-cash-stack"></i>
+                        Monthly Charges
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        class="form-control"
+                        name="Monthly Charges"
+                        placeholder="e.g. 70.50"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <!-- Total Charges -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-currency-dollar"></i>
+                        Total Charges
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        class="form-control"
+                        name="Total Charges"
+                        placeholder="e.g. 850.00"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <!-- CLTV -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        <i class="bi bi-bar-chart-line"></i>
+                        CLTV
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="CLTV"
+                        placeholder="Customer Lifetime Value"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <!-- ================= PREDICT BUTTON ================= -->
+
+                <div class="col-12">
+
+                    <div class="predict-area">
+
+                        <div class="predict-info">
+
+                            <i class="bi bi-stars"></i>
+
+                            <div>
+                                <strong>Ready to Predict?</strong>
+                                <small>
+                                    Our machine learning model will analyze
+                                    the customer information.
+                                </small>
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="predict-btn">
+
+                            <i class="bi bi-magic"></i>
+
+                            Predict Customer Churn
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- ================= PREDICTION RESULT ================= -->
+
+        {% if prediction %}
+
+        <div class="prediction-card mt-4">
+
+            <div class="prediction-icon">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <div class="prediction-content">
+
+                <span class="prediction-label">
+                    AI Prediction Result
+                </span>
+
+                <h2>
+                    {{ prediction }}
+                </h2>
+
+                <p>
+                    The machine learning model has analyzed the
+                    provided customer information.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="footer">
+
+        <i class="bi bi-cpu"></i>
+
+        AI Customer Churn Prediction System
+
+        <span>•</span>
+
+        Machine Learning Powered
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- Custom JS -->
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+</html>
